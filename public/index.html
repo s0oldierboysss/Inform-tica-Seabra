@@ -1,0 +1,1028 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Informática &amp; Office — Mini Curso Gratuito | Seabra</title>
+<meta name="description" content="Mini curso gratuito de Informática e Office para alunos do ensino médio. Atividades, ranking e desafios práticos.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@500;600;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --bg:        #0e1217;
+    --bg-2:      #131922;
+    --surface:   #161d27;
+    --surface-2: #1c2531;
+    --border:    rgba(255,255,255,0.07);
+    --border-2:  rgba(255,255,255,0.12);
+    --text:      #e7ebf1;
+    --muted:     #93a0b1;
+    --accent:    #4c9af5;
+    --accent-2:  #38c2a8;
+    --gold:      #e7b94a;
+    --silver:    #b6c0cc;
+    --bronze:    #c98a4b;
+    --radius:    16px;
+  }
+
+  /* ── NAME MODAL ── */
+  .modal-overlay {
+    position: fixed; inset: 0; z-index: 1000;
+    display: none; align-items: center; justify-content: center;
+    padding: 24px;
+    background: rgba(8, 11, 15, 0.78);
+    backdrop-filter: blur(6px);
+  }
+  .modal-overlay.show { display: flex; animation: overlayIn .25s ease; }
+  .modal-card {
+    width: 100%; max-width: 420px;
+    background: var(--surface);
+    border: 1px solid var(--border-2);
+    border-radius: 22px;
+    padding: 36px 32px;
+    text-align: center;
+    box-shadow: 0 30px 80px -28px rgba(0,0,0,.8);
+    animation: modalIn .32s cubic-bezier(.2,.8,.2,1);
+  }
+  .modal-mark {
+    display: inline-flex; align-items: center; justify-content: center;
+    width: 56px; height: 56px; margin-bottom: 18px;
+    border-radius: 16px;
+    background: rgba(76,154,245,0.12);
+    border: 1px solid var(--border-2);
+  }
+  .modal-mark svg { width: 26px; height: 26px; }
+  .modal-title {
+    font-family: 'Plus Jakarta Sans', sans-serif;
+    font-size: 1.6rem; font-weight: 800; margin-bottom: 8px;
+  }
+  .modal-sub { color: var(--muted); font-size: 0.95rem; margin-bottom: 24px; }
+  .modal-form { display: flex; flex-direction: column; gap: 12px; }
+  .modal-input {
+    width: 100%; padding: 14px 16px;
+    background: var(--bg-2);
+    border: 1px solid var(--border-2);
+    border-radius: 12px;
+    color: var(--text);
+    font-family: inherit; font-size: 1rem;
+    transition: border-color .2s ease, box-shadow .2s ease;
+  }
+  .modal-input::placeholder { color: var(--muted); }
+  .modal-input:focus {
+    outline: none;
+    border-color: var(--accent);
+    box-shadow: 0 0 0 3px rgba(76,154,245,0.18);
+  }
+  .modal-btn { width: 100%; justify-content: center; }
+
+  /* ── GREETING ── */
+  .nav-right { display: flex; align-items: center; gap: 18px; }
+  .greeting {
+    display: flex; align-items: center; gap: 12px;
+    font-size: 0.9rem; color: var(--muted);
+  }
+  .greeting strong { color: var(--text); font-weight: 700; }
+  .greeting-change {
+    background: transparent;
+    border: 1px solid var(--border-2);
+    color: var(--muted);
+    font-family: inherit; font-size: 0.78rem;
+    padding: 5px 12px; border-radius: 999px;
+    cursor: pointer;
+    transition: color .2s ease, border-color .2s ease, background .2s ease;
+  }
+  .greeting-change:hover {
+    color: var(--text);
+    border-color: var(--accent);
+    background: rgba(76,154,245,0.1);
+  }
+
+  @keyframes overlayIn { from { opacity: 0; } to { opacity: 1; } }
+  @keyframes modalIn {
+    from { opacity: 0; transform: translateY(16px) scale(.96); }
+    to   { opacity: 1; transform: translateY(0) scale(1); }
+  }
+  @media (max-width: 640px) {
+    .greeting span { display: none; }
+  }
+
+  html { scroll-behavior: smooth; font-size: 18px; }
+
+  body {
+    font-family: 'Inter', system-ui, sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    min-height: 100vh;
+    line-height: 1.6;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  /* faint, static dot grid — subtle, not flashy */
+  body::before {
+    content: '';
+    position: fixed; inset: 0; z-index: 0; pointer-events: none;
+    background-image: radial-gradient(circle, rgba(255,255,255,0.025) 1px, transparent 1px);
+    background-size: 40px 40px;
+  }
+
+  h1, h2, h3, .font-display {
+    font-family: 'Plus Jakarta Sans', 'Inter', sans-serif;
+    letter-spacing: -0.02em;
+  }
+
+  .container {
+    width: 100%;
+    max-width: 1240px;
+    margin: 0 auto;
+    padding: 0 48px;
+  }
+
+  /* ── NAV ── */
+  nav {
+    position: sticky; top: 0; z-index: 100;
+    border-bottom: 1px solid var(--border);
+    background: rgba(14,18,23,0.85);
+    backdrop-filter: blur(14px);
+  }
+  .nav-inner {
+    display: flex; align-items: center; justify-content: space-between;
+    height: 72px;
+  }
+  .nav-logo {
+    display: flex; align-items: center; gap: 12px;
+    font-family: 'Plus Jakarta Sans', sans-serif;
+    font-weight: 800;
+    font-size: 1.15rem;
+    color: var(--text);
+    cursor: pointer;
+    background: none; border: none;
+  }
+  .nav-logo .mark {
+    width: 38px; height: 38px; border-radius: 10px;
+    background: var(--surface-2);
+    border: 1px solid var(--border-2);
+    display: flex; align-items: center; justify-content: center;
+  }
+  .nav-logo .mark svg { width: 20px; height: 20px; }
+  .nav-creator {
+    display: inline-flex; align-items: center; gap: 10px;
+    padding: 8px 8px 8px 16px;
+    border: 1px solid var(--border);
+    border-radius: 999px;
+    background: var(--surface);
+    color: var(--muted);
+    font-size: 0.85rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: border-color .2s, color .2s;
+  }
+  .nav-creator:hover { border-color: var(--border-2); color: var(--text); }
+  .nav-creator .ava {
+    width: 30px; height: 30px; border-radius: 50%;
+    object-fit: cover; display: block;
+  }
+  .nav-creator .ava-symbol {
+    width: 30px; height: 30px; border-radius: 50%;
+    display: inline-flex; align-items: center; justify-content: center;
+    background: var(--accent);
+    color: #fff;
+    font-size: 0.8rem; font-weight: 800; letter-spacing: 0.5px;
+    line-height: 1;
+  }
+
+  /* ── PAGE SYSTEM ── */
+  .page { display: none; position: relative; z-index: 1; }
+  .page.active { display: block; animation: fadeIn .35s ease; }
+  @keyframes fadeIn { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
+
+  /* ── HOME / HERO ── */
+  #home { padding: 72px 0 96px; }
+  .hero {
+    display: grid;
+    grid-template-columns: 1.05fr 1fr;
+    gap: 72px;
+    align-items: center;
+  }
+  .hero-eyebrow {
+  display: inline-flex; align-items: center; gap: 10px;
+  font-size: 18px; font-weight: 600;
+    letter-spacing: 0.04em;
+    color: var(--accent-2);
+    text-transform: uppercase;
+    margin-bottom: 24px;
+  }
+  .hero-eyebrow::before {
+    content: ''; width: 28px; height: 2px; background: var(--accent-2); border-radius: 2px;
+  }
+  .hero h1 {
+    font-size: clamp(2.6rem, 4vw, 3.6rem);
+    font-weight: 800;
+    line-height: 1.08;
+    color: var(--text);
+    margin-bottom: 22px;
+  }
+  .hero h1 .hl { color: var(--accent); }
+  .hero-lead {
+    font-size: 1.18rem;
+    color: var(--muted);
+    max-width: 30em;
+    margin-bottom: 36px;
+  }
+  .hero-actions { display: flex; flex-wrap: wrap; gap: 14px; }
+  .btn {
+    display: inline-flex; align-items: center; gap: 10px;
+    padding: 14px 26px;
+    border-radius: 12px;
+    font-size: 1rem; font-weight: 600;
+    cursor: pointer; border: 1px solid transparent;
+    transition: transform .15s ease, background .2s, border-color .2s;
+    text-decoration: none;
+  }
+  .btn svg { width: 18px; height: 18px; }
+  .btn-primary { background: var(--accent); color: #07121f; }
+  .btn-primary:hover { transform: translateY(-2px); background: #5ea7f7; }
+  .btn-ghost { background: var(--surface); color: var(--text); border-color: var(--border-2); }
+  .btn-ghost:hover { transform: translateY(-2px); border-color: var(--accent); }
+
+  .hero-image {
+    margin-top: 8px;
+    border-radius: 24px;
+    overflow: hidden;
+    border: 1px solid var(--border-2);
+    box-shadow: 0 24px 60px -24px rgba(0,0,0,.6);
+    transition: transform .25s ease, box-shadow .25s ease;
+  }
+  .hero-image img {
+    display: block;
+    width: 100%;
+    aspect-ratio: 16 / 9;
+    object-fit: cover;
+  }
+  .hero-image:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 30px 70px -24px rgba(0,0,0,.7);
+  }
+
+  /* ── MENU CARDS (right column) ── */
+  .menu-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 18px;
+  }
+  .menu-grid .full { grid-column: 1 / -1; }
+
+  .menu-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 26px 24px;
+    cursor: pointer;
+    transition: transform .2s ease, border-color .2s, background .2s;
+    display: flex; flex-direction: column; gap: 12px;
+    text-align: left;
+    text-decoration: none;
+  }
+  .menu-card:hover {
+    transform: translateY(-4px);
+    border-color: var(--border-2);
+    background: var(--surface-2);
+  }
+  .menu-card-icon {
+    width: 48px; height: 48px; border-radius: 12px;
+    background: var(--surface-2);
+    border: 1px solid var(--border-2);
+    display: flex; align-items: center; justify-content: center;
+  }
+  .menu-card:hover .menu-card-icon { border-color: var(--accent); }
+  .menu-card-icon svg { width: 24px; height: 24px; }
+  .menu-card-title {
+    font-family: 'Plus Jakarta Sans', sans-serif;
+    font-size: 1.1rem; font-weight: 700; color: var(--text);
+  }
+  .menu-card-desc { font-size: 0.92rem; color: var(--muted); line-height: 1.55; }
+
+  /* ── INNER PAGES ── */
+  .inner-page { padding: 56px 0 96px; max-width: 880px; }
+
+  .back-btn {
+    display: inline-flex; align-items: center; gap: 8px;
+    font-size: 0.88rem; font-weight: 600;
+    color: var(--muted); cursor: pointer;
+    background: none; border: none;
+    margin-bottom: 36px; transition: color .2s;
+  }
+  .back-btn:hover { color: var(--text); }
+  .back-btn svg { width: 18px; height: 18px; }
+
+  .page-label {
+    font-size: 0.82rem; font-weight: 600;
+    letter-spacing: 0.06em; text-transform: uppercase;
+    color: var(--accent-2); margin-bottom: 10px;
+  }
+  .page-title {
+    font-size: clamp(2rem, 3.5vw, 2.9rem);
+    font-weight: 800; color: var(--text); margin-bottom: 14px;
+  }
+  .page-intro { font-size: 1.1rem; color: var(--muted); max-width: 42em; margin-bottom: 44px; }
+
+  /* ── ATIVIDADES ── */
+  .activities-list { display: flex; flex-direction: column; gap: 14px; }
+  .activity-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 22px 26px;
+    cursor: pointer;
+    transition: transform .2s ease, border-color .2s, background .2s;
+    display: flex; align-items: center; gap: 22px;
+  }
+  .activity-card:hover {
+    transform: translateX(6px);
+    border-color: var(--border-2);
+    background: var(--surface-2);
+  }
+  .activity-card.wiggle { animation: wiggle .4s cubic-bezier(.36,.07,.19,.97); }
+  @keyframes wiggle {
+    0%,100% { transform: translateX(0); }
+    25% { transform: translateX(-5px); }
+    50% { transform: translateX(5px); }
+    75% { transform: translateX(-3px); }
+  }
+  .activity-number {
+    width: 50px; height: 50px; border-radius: 12px;
+    background: var(--surface-2);
+    border: 1px solid var(--border-2);
+    display: flex; align-items: center; justify-content: center;
+    font-family: 'Plus Jakarta Sans', sans-serif;
+    font-size: 1.25rem; font-weight: 800; color: var(--accent);
+    flex-shrink: 0;
+  }
+  .activity-info { flex: 1; }
+  .activity-name { font-weight: 700; font-size: 1.1rem; color: var(--text); }
+  .activity-status { font-size: 0.88rem; color: var(--muted); margin-top: 4px; }
+  .activity-status.available { color: var(--accent-2); }
+  .activity-arrow { color: var(--muted); transition: color .2s, transform .2s; }
+  .activity-card:hover .activity-arrow { color: var(--accent); transform: translateX(4px); }
+  .activity-arrow svg { width: 20px; height: 20px; }
+  .activity-card.locked { opacity: 0.5; cursor: not-allowed; }
+  .activity-card.locked:hover { transform: none; border-color: var(--border); background: var(--surface); }
+
+  .activity-card.done {
+    border-color: rgba(56,194,168,0.45);
+    background: linear-gradient(180deg, rgba(56,194,168,0.08), var(--surface));
+  }
+  .activity-card.done .activity-number {
+    background: rgba(56,194,168,0.16);
+    border-color: rgba(56,194,168,0.4);
+    color: var(--accent-2);
+  }
+  .activity-check {
+    flex-shrink: 0;
+    width: 44px; height: 44px; border-radius: 11px;
+    border: 1px solid var(--border-2);
+    background: var(--surface-2);
+    color: var(--muted);
+    display: flex; align-items: center; justify-content: center;
+    cursor: pointer;
+    transition: all .2s ease;
+  }
+  .activity-check svg { width: 22px; height: 22px; opacity: 0; transition: opacity .2s; }
+  .activity-check:hover { border-color: var(--accent-2); color: var(--accent-2); }
+  .activity-card.done .activity-check {
+    background: var(--accent-2);
+    border-color: var(--accent-2);
+    color: #06231d;
+  }
+  .activity-card.done .activity-check svg { opacity: 1; }
+
+  /* ── PROGRESSO DO CURSO ── */
+  .progress-card {
+    background: var(--surface);
+    border: 1px solid var(--border-2);
+    border-radius: 20px;
+    padding: 26px 28px;
+    margin-bottom: 36px;
+    box-shadow: 0 24px 60px -34px rgba(0,0,0,.7);
+  }
+  .progress-head {
+    display: flex; align-items: center; justify-content: space-between;
+    gap: 16px; flex-wrap: wrap; margin-bottom: 18px;
+  }
+  .progress-head-left { display: flex; align-items: center; gap: 14px; }
+  .progress-icon {
+    width: 46px; height: 46px; border-radius: 12px;
+    background: rgba(76,154,245,0.12);
+    border: 1px solid var(--border-2);
+    display: flex; align-items: center; justify-content: center;
+    flex-shrink: 0;
+  }
+  .progress-icon svg { width: 24px; height: 24px; }
+  .progress-title {
+    font-family: 'Plus Jakarta Sans', sans-serif;
+    font-size: 1.25rem; font-weight: 800; color: var(--text);
+  }
+  .progress-sub { font-size: 0.9rem; color: var(--muted); margin-top: 2px; }
+  .progress-pct {
+    font-family: 'Plus Jakarta Sans', sans-serif;
+    font-size: 2rem; font-weight: 800; color: var(--accent);
+    line-height: 1;
+  }
+  .progress-bar {
+    height: 14px; border-radius: 999px;
+    background: var(--surface-2);
+    border: 1px solid var(--border);
+    overflow: hidden;
+  }
+  .progress-fill {
+    height: 100%; width: 0%;
+    border-radius: 999px;
+    background: linear-gradient(90deg, var(--accent), var(--accent-2));
+    transition: width .6s cubic-bezier(.2,.8,.2,1);
+  }
+  .achievements {
+    display: flex; gap: 12px; flex-wrap: wrap; margin-top: 20px;
+  }
+  .achv {
+    display: flex; align-items: center; gap: 10px;
+    padding: 10px 14px; border-radius: 12px;
+    background: var(--surface-2);
+    border: 1px solid var(--border);
+    flex: 1; min-width: 160px;
+    opacity: .5;
+    transition: all .3s ease;
+  }
+  .achv.unlocked { opacity: 1; border-color: rgba(231,185,74,0.4); background: rgba(231,185,74,0.08); }
+  .achv-medal {
+    width: 34px; height: 34px; border-radius: 9px; flex-shrink: 0;
+    display: flex; align-items: center; justify-content: center;
+    background: var(--surface); border: 1px solid var(--border-2);
+    color: var(--muted);
+  }
+  .achv.unlocked .achv-medal { background: rgba(231,185,74,0.18); border-color: rgba(231,185,74,0.5); color: var(--gold); }
+  .achv-medal svg { width: 18px; height: 18px; }
+  .achv-text { line-height: 1.25; }
+  .achv-name { font-weight: 700; font-size: 0.92rem; color: var(--text); }
+  .achv-req { font-size: 0.76rem; color: var(--muted); }
+
+  .progress-congrats {
+    margin-top: 20px; padding: 18px 22px;
+    border-radius: 14px;
+    background: linear-gradient(135deg, rgba(231,185,74,0.14), rgba(56,194,168,0.1));
+    border: 1px solid rgba(231,185,74,0.45);
+    display: none; align-items: center; gap: 14px;
+  }
+  .progress-congrats.show { display: flex; animation: modalIn .4s cubic-bezier(.2,.8,.2,1); }
+  .progress-congrats svg { width: 30px; height: 30px; color: var(--gold); flex-shrink: 0; }
+  .congrats-title { font-family: 'Plus Jakarta Sans', sans-serif; font-weight: 800; font-size: 1.05rem; color: var(--text); }
+  .congrats-desc { font-size: 0.9rem; color: var(--muted); margin-top: 2px; }
+
+  /* ── SOBRE ── */
+  .sobre-grid {
+    display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin-bottom: 16px;
+  }
+  .info-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 26px;
+    display: flex; gap: 16px; align-items: flex-start;
+  }
+  .info-icon {
+    width: 44px; height: 44px; border-radius: 11px;
+    background: var(--surface-2); border: 1px solid var(--border-2);
+    display: flex; align-items: center; justify-content: center; flex-shrink: 0;
+  }
+  .info-icon svg { width: 20px; height: 20px; }
+  .info-label { font-size: 0.78rem; color: var(--muted); text-transform: uppercase; letter-spacing: 0.06em; }
+  .info-value { font-weight: 600; font-size: 1.05rem; color: var(--text); margin-top: 4px; line-height: 1.45; }
+
+  .sobre-team {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 34px;
+  }
+  .team-title { font-family: 'Plus Jakarta Sans', sans-serif; font-size: 1.25rem; font-weight: 800; margin-bottom: 16px; }
+  .team-desc { color: var(--muted); font-size: 1.05rem; line-height: 1.75; }
+  .team-desc strong { color: var(--accent-2); }
+
+  /* ── RANKING ── */
+  .ranking-list { display: flex; flex-direction: column; gap: 12px; }
+  .rank-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 20px 26px;
+    display: flex; align-items: center; gap: 20px;
+    transition: transform .2s ease, border-color .2s;
+  }
+  .rank-card:hover { transform: translateX(5px); border-color: var(--border-2); }
+  .rank-pos {
+    font-family: 'Plus Jakarta Sans', sans-serif;
+    font-size: 1.5rem; font-weight: 800; width: 40px; text-align: center; flex-shrink: 0;
+  }
+  .rank-pos.gold { color: var(--gold); }
+  .rank-pos.silver { color: var(--silver); }
+  .rank-pos.bronze { color: var(--bronze); }
+  .rank-pos.other { color: var(--muted); }
+  .rank-name { flex: 1; font-weight: 600; font-size: 1.05rem; }
+  .rank-score {
+    font-size: 0.9rem; color: var(--accent-2); font-weight: 700;
+    background: rgba(56,194,168,0.1); padding: 6px 14px; border-radius: 999px;
+  }
+  .rank-empty {
+    background: var(--surface); border: 1px dashed var(--border-2);
+    border-radius: var(--radius); text-align: center;
+    color: var(--muted); padding: 56px 24px; line-height: 1.7;
+  }
+  .rank-empty strong { color: var(--text); display: block; font-size: 1.15rem; margin-bottom: 8px; }
+
+  /* ── EU / CRIADOR ── */
+  #eu .inner-page { max-width: 720px; }
+  .eu-head { display: flex; align-items: center; gap: 20px; margin-bottom: 36px; padding-left: 22px; border-left: 4px solid var(--accent); }
+  .eu-name { font-family: 'Plus Jakarta Sans', sans-serif; font-size: 2.2rem; font-weight: 800; }
+  .eu-role { color: var(--muted); font-size: 1.05rem; margin-top: 4px; }
+  .eu-insta {
+    display: inline-flex; align-items: center; gap: 9px; margin-top: 14px;
+    font-size: 0.92rem; font-weight: 600; color: var(--text);
+    background: var(--surface); padding: 9px 18px; border-radius: 999px;
+    border: 1px solid var(--border-2); text-decoration: none;
+    transition: border-color .2s;
+  }
+  .eu-insta:hover { border-color: var(--accent); }
+  .eu-insta svg { width: 18px; height: 18px; }
+  .eu-quote {
+    background: var(--surface); border: 1px solid var(--border);
+    border-left: 3px solid var(--accent); border-radius: var(--radius);
+    padding: 28px 32px;
+  }
+  .eu-quote p { font-size: 1.1rem; color: var(--text); line-height: 1.8; }
+  .eu-quote span { display: block; margin-top: 14px; color: var(--muted); font-size: 0.92rem; font-weight: 600; }
+
+  /* ── RESPONSIVE (desktop-first) ── */
+  @media (max-width: 1100px) {
+    .hero { grid-template-columns: 1fr; gap: 48px; }
+    .hero-lead { max-width: none; }
+  }
+  @media (max-width: 760px) {
+    html { font-size: 16px; }
+    .container { padding: 0 22px; }
+    .menu-grid { grid-template-columns: 1fr; }
+    .menu-grid .full { grid-column: 1; }
+    .sobre-grid { grid-template-columns: 1fr; }
+    .hero-stats { gap: 28px; }
+    .eu-head { flex-direction: column; text-align: center; }
+  }
+</style>
+</head>
+<body>
+
+<!-- MODAL DE NOME -->
+<div id="nameModal" class="modal-overlay" role="dialog" aria-modal="true" aria-labelledby="nameModalTitle">
+  <div class="modal-card">
+    <span class="modal-mark">
+      <svg viewBox="0 0 24 24" fill="none" stroke="var(--accent)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/>
+      </svg>
+    </span>
+    <h2 id="nameModalTitle" class="modal-title">Qual é o seu nome?</h2>
+    <p class="modal-sub">Use seu nome para personalizar a experiência neste navegador.</p>
+    <form id="nameForm" class="modal-form">
+      <input id="nameInput" type="text" class="modal-input" placeholder="Digite seu nome" autocomplete="name" maxlength="40" required>
+      <button type="submit" class="btn btn-primary modal-btn">Continuar</button>
+    </form>
+  </div>
+</div>
+
+<!-- NAV -->
+<nav>
+  <div class="container nav-inner">
+    <button class="nav-logo" onclick="showPage('home')">
+      <span class="mark">
+        <svg viewBox="0 0 24 24" fill="none" stroke="var(--accent)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <rect x="2" y="3" width="20" height="14" rx="2"/><path d="M8 21h8M12 17v4"/>
+        </svg>
+      </span>
+      Informática &amp; Office
+    </button>
+    <div class="nav-right">
+      <div id="greeting" class="greeting" hidden>
+        <span>Olá, <strong id="greetingName"></strong>!</span>
+        <button type="button" class="greeting-change" onclick="changeName()">Trocar nome</button>
+      </div>
+  <button class="nav-creator" onclick="showPage('eu')" title="Sobre o criador">
+  Criador do site
+  </button>
+    </div>
+  </div>
+</nav>
+
+<!-- HOME -->
+<div id="home" class="page active">
+  <div class="container">
+    <div class="hero">
+      <div class="hero-text">
+        <span class="hero-eyebrow">Em SEABRA...</span>
+        <h1>Aprenda <span class="hl">Informática e Office</span> de forma prática</h1>
+        <p class="hero-lead">Um curso feito por alunos, para alunos. Atividades reais, desafios e um ranking para acompanhar sua evolução ao longo das 8 aulas.</p>
+        <div class="hero-image">
+          <img src="hero.png" alt="Mãos segurando um tablet com um globo digital e elementos de tecnologia">
+        </div>
+      </div>
+
+      <div class="menu-grid">
+        <button class="menu-card full" onclick="showPage('atividades')">
+          <div class="menu-card-icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="var(--accent)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <rect x="3" y="3" width="18" height="18" rx="3"/><path d="M9 12l2 2 4-4"/>
+            </svg>
+          </div>
+          <span class="menu-card-title">Atividades e Desafios</span>
+          <span class="menu-card-desc">As 8 tarefas das aulas. Clique para ver os arquivos de cada aula.</span>
+        </button>
+
+        <button class="menu-card" onclick="showPage('ranking')">
+          <div class="menu-card-icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="var(--gold)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M8 21h8M12 17v4M7 4H4l1 5a7 7 0 0014 0l1-5h-3"/><path d="M12 4v4"/>
+            </svg>
+          </div>
+          <span class="menu-card-title">Classificação</span>
+          <span class="menu-card-desc">Classificação geral do curso.</span>
+        </button>
+
+        <button class="menu-card" onclick="showPage('sobre')">
+          <div class="menu-card-icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="var(--accent-2)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <circle cx="12" cy="12" r="3"/><path d="M12 2v2M12 20v2M4.22 4.22l1.42 1.42M18.36 18.36l1.42 1.42M2 12h2M20 12h2M4.22 19.78l1.42-1.42M18.36 5.64l1.42-1.42"/>
+            </svg>
+          </div>
+          <span class="menu-card-title">Sobre o Curso</span>
+          <span class="menu-card-desc">Horário, local e equipe.</span>
+        </button>
+
+        <a class="menu-card full" href="/treino">
+          <div class="menu-card-icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="var(--accent)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <rect x="2" y="7" width="20" height="13" rx="2"/><path d="M6 11h.01M9 11h.01M12 11h.01M15 11h.01M18 11h.01M6 15h.01M9 15h.01M12 15h3M18 15h.01"/>
+            </svg>
+          </div>
+          <span class="menu-card-title">DIGITAÇÃO</span>
+          <span class="menu-card-desc">Treino de digitação próprio do curso. Escolha o nível e pratique, você só avança acertando as letras.</span>
+        </a>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ATIVIDADES -->
+<div id="atividades" class="page">
+  <div class="container">
+    <div class="inner-page">
+  <button class="back-btn" onclick="showPage('home')">
+  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="M19 12H5M12 5l-7 7 7 7"/></svg>
+  Voltar
+  </button>
+  <h2 class="page-title">Atividades e Desafios</h2>
+      <p class="page-intro">Cada aula tem uma atividade própria. As tarefas são liberadas conforme avançamos no curso.</p>
+
+      <div class="progress-card">
+        <div class="progress-head">
+          <div class="progress-head-left">
+            <div class="progress-icon">
+              <svg viewBox="0 0 24 24" fill="none" stroke="var(--accent)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><path d="M22 4 12 14.01l-3-3"/></svg>
+            </div>
+            <div>
+              <div class="progress-title">Progresso do Curso</div>
+              <div class="progress-sub" id="progressSub">0/8 aulas concluídas</div>
+            </div>
+          </div>
+          <div class="progress-pct" id="progressPct">0%</div>
+        </div>
+        <div class="progress-bar"><div class="progress-fill" id="progressFill"></div></div>
+
+        <div class="achievements">
+          <div class="achv" data-achv="1">
+            <div class="achv-medal"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M13 2 3 14h9l-1 8 10-12h-9l1-8z"/></svg></div>
+            <div class="achv-text"><div class="achv-name">Primeiros Passos</div><div class="achv-req">1 aula concluída</div></div>
+          </div>
+          <div class="achv" data-achv="4">
+            <div class="achv-medal"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2v20M2 12h20"/></svg></div>
+            <div class="achv-text"><div class="achv-name">Meio Caminho</div><div class="achv-req">4 aulas concluídas</div></div>
+          </div>
+          <div class="achv" data-achv="8">
+            <div class="achv-medal"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="6"/><path d="M15.477 12.89 17 22l-5-3-5 3 1.523-9.11"/></svg></div>
+            <div class="achv-text"><div class="achv-name">Curso Concluído</div><div class="achv-req">8 aulas concluídas</div></div>
+          </div>
+        </div>
+
+        <div class="progress-congrats" id="progressCongrats">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9H4.5a2.5 2.5 0 0 1 0-5H6M18 9h1.5a2.5 2.5 0 0 0 0-5H18M4 22h16M10 14.66V17c0 .55-.47.98-.97 1.21C7.85 18.75 7 20.24 7 22M14 14.66V17c0 .55.47.98.97 1.21C16.15 18.75 17 20.24 17 22M18 2H6v7a6 6 0 0 0 12 0V2z"/></svg>
+          <div>
+            <div class="congrats-title">Parabéns! Você concluiu o curso!</div>
+            <div class="congrats-desc">Todas as 8 aulas foram finalizadas. Excelente dedicação!</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="activities-list" id="actList"></div>
+    </div>
+  </div>
+</div>
+
+<!-- RANKING -->
+<div id="ranking" class="page">
+  <div class="container">
+    <div class="inner-page">
+      <button class="back-btn" onclick="showPage('home')">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="M19 12H5M12 5l-7 7 7 7"/></svg>
+        Voltar
+      </button>
+      <div class="page-label">Classificação geral</div>
+      <h2 class="page-title">Melhores Alunos</h2>
+      <p class="page-intro">O ranking reúne os alunos com melhor desempenho nas atividades do curso.</p>
+      <div class="ranking-list" id="rankList">
+        <div class="rank-empty">
+          <strong>Nenhum resultado ainda</strong>
+          O ranking será atualizado conforme as atividades forem concluídas.
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- SOBRE -->
+<div id="sobre" class="page">
+  <div class="container">
+    <div class="inner-page">
+      <button class="back-btn" onclick="showPage('home')">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="M19 12H5M12 5l-7 7 7 7"/></svg>
+        Voltar
+      </button>
+      <div class="page-label">Informações do curso</div>
+      <h2 class="page-title">Sobre o Curso</h2>
+      <p class="page-intro">Tudo o que você precisa saber para participar das aulas.</p>
+
+      <div class="sobre-grid">
+        <div class="info-card">
+          <div class="info-icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="var(--accent-2)" stroke-width="2" stroke-linecap="round"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></svg>
+          </div>
+          <div>
+            <div class="info-label">Dias</div>
+            <div class="info-value">Todas as terças-feiras</div>
+          </div>
+        </div>
+        <div class="info-card">
+          <div class="info-icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="var(--accent)" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg>
+          </div>
+          <div>
+            <div class="info-label">Horário</div>
+            <div class="info-value">15h</div>
+          </div>
+        </div>
+        <div class="info-card">
+          <div class="info-icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="var(--accent)" stroke-width="2" stroke-linecap="round"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7z"/><circle cx="12" cy="9" r="2.5"/></svg>
+          </div>
+          <div>
+            <div class="info-label">Local</div>
+            <div class="info-value">Laboratório de Informática<br>Colégio Estadual de Seabra</div>
+          </div>
+        </div>
+        <div class="info-card">
+          <div class="info-icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="var(--gold)" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="10"/><path d="M12 8v4l3 3"/></svg>
+          </div>
+          <div>
+            <div class="info-label">Duração</div>
+            <div class="info-value">8 aulas (pode ser ampliado)</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="sobre-team">
+        <div class="team-title">Quem somos</div>
+        <p class="team-desc">
+          Somos alunos voluntários ensinando <strong>Informática e Office</strong> de forma gratuita para outros alunos.<br><br>
+          O curso não é ministrado por especialistas, mas por quem tem conhecimento real e vontade de ensinar. As atividades aqui são criações nossas — feitas com programação — e mostram que aprender e criar são coisas que qualquer pessoa pode fazer.
+        </p>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- EU -->
+<div id="eu" class="page">
+  <div class="container">
+    <div class="inner-page">
+      <button class="back-btn" onclick="showPage('home')">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="M19 12H5M12 5l-7 7 7 7"/></svg>
+        Voltar
+      </button>
+      <div class="page-label">Criador do site</div>
+
+      <div class="eu-head">
+        <div>
+          <div class="eu-name">Pedro Lucas</div>
+          <div class="eu-role">Aluno</div>
+          <a class="eu-insta" href="https://instagram.com/pedr0mnds" target="_blank" rel="noopener">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="2" y="2" width="20" height="20" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none"/></svg>
+            @pedr0mnds
+          </a>
+        </div>
+      </div>
+
+      <div class="eu-quote">
+        <p>"Aproveite cada aula e dedique-se ao aprendizado. Cada encontro representa uma oportunidade única de crescimento. Seu esforço hoje pode abrir portas importantes no futuro."</p>
+        <span>— Pedrão</span>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+  // ── IDENTIFICAÇÃO DO ALUNO (localStorage) ──
+  const STUDENT_KEY = 'studentName';
+  const nameModal = document.getElementById('nameModal');
+  const nameForm = document.getElementById('nameForm');
+  const nameInput = document.getElementById('nameInput');
+  const greeting = document.getElementById('greeting');
+  const greetingName = document.getElementById('greetingName');
+
+  function openNameModal() {
+    nameModal.classList.add('show');
+    setTimeout(() => nameInput.focus(), 120);
+  }
+  function closeNameModal() {
+    nameModal.classList.remove('show');
+  }
+  function showGreeting(name) {
+    greetingName.textContent = name;
+    greeting.hidden = false;
+  }
+  function changeName() {
+    localStorage.removeItem(STUDENT_KEY);
+    greeting.hidden = true;
+    nameInput.value = '';
+    openNameModal();
+  }
+
+  nameForm.addEventListener('submit', (e) => {
+    e.preventDefault();
+    const name = nameInput.value.trim();
+    if (!name) return;
+    localStorage.setItem(STUDENT_KEY, name);
+    showGreeting(name);
+    closeNameModal();
+  });
+
+  (function initStudent() {
+    const saved = (localStorage.getItem(STUDENT_KEY) || '').trim();
+    if (saved) {
+      showGreeting(saved);
+    } else {
+      openNameModal();
+    }
+  })();
+
+  // ── PAGE ROUTER ──
+  function showPage(id) {
+    document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+    document.getElementById(id).classList.add('active');
+    window.scrollTo(0, 0);
+  }
+
+  // ── BUILD ACTIVITIES ──
+  const activities = [
+    { n: 1, name: 'Atividade 1', link: null },
+    { n: 2, name: 'Atividade 2', link: null },
+    { n: 3, name: 'Atividade 3', link: null },
+    { n: 4, name: 'Atividade 4', link: null },
+    { n: 5, name: 'Atividade 5', link: null },
+    { n: 6, name: 'Atividade 6', link: null },
+    { n: 7, name: 'Atividade 7', link: null },
+    { n: 8, name: 'Atividade 8', link: null },
+  ];
+
+  // ── PROGRESSO DO CURSO (localStorage) ──
+  const TOTAL_LESSONS = 8;
+  const PROGRESS_KEY = 'courseProgress';
+
+  function getProgress() {
+    try {
+      const raw = JSON.parse(localStorage.getItem(PROGRESS_KEY) || '[]');
+      return Array.isArray(raw) ? raw.filter(n => Number.isInteger(n)) : [];
+    } catch (e) {
+      return [];
+    }
+  }
+  function saveProgress(arr) {
+    localStorage.setItem(PROGRESS_KEY, JSON.stringify([...new Set(arr)].sort((a, b) => a - b)));
+  }
+  function toggleLesson(n) {
+    const done = getProgress();
+    const idx = done.indexOf(n);
+    if (idx === -1) done.push(n); else done.splice(idx, 1);
+    saveProgress(done);
+    renderProgress();
+  }
+
+  function renderProgress() {
+    const done = getProgress();
+    const count = done.length;
+    const pct = Math.round((count / TOTAL_LESSONS) * 100);
+
+    const fill = document.getElementById('progressFill');
+    const pctEl = document.getElementById('progressPct');
+    const subEl = document.getElementById('progressSub');
+    if (fill) fill.style.width = pct + '%';
+    if (pctEl) pctEl.textContent = pct + '%';
+    if (subEl) subEl.textContent = `${count}/${TOTAL_LESSONS} aulas concluídas`;
+
+    // conquistas
+    document.querySelectorAll('.achv').forEach(el => {
+      const req = parseInt(el.getAttribute('data-achv'), 10);
+      el.classList.toggle('unlocked', count >= req);
+    });
+
+    // mensagem de parabéns
+    const congrats = document.getElementById('progressCongrats');
+    if (congrats) congrats.classList.toggle('show', count >= TOTAL_LESSONS);
+
+    // estado dos cards
+    document.querySelectorAll('.activity-card[data-lesson]').forEach(card => {
+      const n = parseInt(card.getAttribute('data-lesson'), 10);
+      card.classList.toggle('done', done.includes(n));
+    });
+  }
+
+  const list = document.getElementById('actList');
+  activities.forEach(a => {
+    const card = document.createElement('div');
+    const hasLink = !!a.link;
+    card.className = 'activity-card' + (hasLink ? '' : ' locked');
+    card.setAttribute('data-lesson', a.n);
+    card.innerHTML = `
+      <div class="activity-number">${a.n}</div>
+      <div class="activity-info">
+        <div class="activity-name">${a.name}</div>
+        <div class="activity-status ${hasLink ? 'available' : ''}">${hasLink ? 'Disponível — clique para acessar' : 'Em breve'}</div>
+      </div>
+      <button class="activity-check" type="button" title="Marcar aula como concluída" aria-label="Marcar aula ${a.n} como concluída">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>
+      </button>
+      <div class="activity-arrow">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+      </div>
+    `;
+
+    card.querySelector('.activity-check').addEventListener('click', (e) => {
+      e.stopPropagation();
+      toggleLesson(a.n);
+    });
+
+    card.addEventListener('click', () => {
+      card.classList.remove('wiggle');
+      void card.offsetWidth; // reflow
+      card.classList.add('wiggle');
+      card.addEventListener('animationend', () => card.classList.remove('wiggle'), { once: true });
+
+      if (hasLink) window.open(a.link, '_blank');
+    });
+
+    list.appendChild(card);
+  });
+
+  renderProgress();
+
+  // ── RANKING DATA (edite manualmente) ──
+  const rankData = [
+    // { name: 'Nome do Aluno', score: 8 },
+    // { name: 'Outro Aluno', score: 7 },
+  ];
+
+  const rankList = document.getElementById('rankList');
+  if (rankData.length > 0) {
+    rankList.innerHTML = '';
+    const medals = ['gold','silver','bronze'];
+    rankData.forEach((r, i) => {
+      const div = document.createElement('div');
+      div.className = 'rank-card';
+      const cls = medals[i] || 'other';
+      const pos = `${i+1}`;
+      div.innerHTML = `
+        <div class="rank-pos ${cls}">${pos}</div>
+        <div class="rank-name">${r.name}</div>
+        <div class="rank-score">${r.score} acertos</div>
+      `;
+      rankList.appendChild(div);
+    });
+  }
+</script>
+</body>
+</html>
